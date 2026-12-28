@@ -2,7 +2,7 @@
 
 ## Scope and boundary
 
-This pack provides shared 3D animation vocabulary for steering AI coding agents that author, diagnose, retarget, blend, or review character animation, whether hand-keyed, motion-captured, procedural, or AI-generated. It covers 95 terms across 8 modules:
+This pack provides shared 3D animation vocabulary for steering AI coding agents that author, diagnose, retarget, blend, or review character, object and camera animation, whether hand-keyed, motion-captured, procedural, or AI-generated. It covers 121 terms across 11 modules:
 
 1. [Rigging, skeletons and skinning](rigging-skeletons-and-skinning.md) (13 terms)
 2. [Biomechanics and locomotion](biomechanics-and-locomotion.md) (13 terms)
@@ -12,6 +12,9 @@ This pack provides shared 3D animation vocabulary for steering AI coding agents 
 6. [Secondary motion, dynamics and facial animation](secondary-motion-dynamics-and-facial.md) (10 terms)
 7. [Mocap, retargeting and clip pipelines](mocap-retargeting-and-clip-pipelines.md) (10 terms)
 8. [QA, artifacts and automated clip checks](qa-artifacts-and-automated-clip-checks.md) (13 terms)
+9. [Acting, posing and weight](acting-and-weight.md) (8 terms)
+10. [Shot layout and camera motion](shots-and-camera.md) (8 terms)
+11. [Motion design and delivery](motion-and-delivery.md) (10 terms)
 
 For gameplay-facing animation feel, such as hitstop, animation cancelling, squash and stretch as player feedback, and responsiveness, see the sibling pack [game-vocab-skills](https://github.com/vandigient/game-vocab-skills). This pack goes deeper into the animation craft itself and does not repeat that gameplay framing.
 
@@ -33,6 +36,16 @@ The vocabulary draws on established animation, rigging, and biomechanics concept
 - **Biomechanics of running**: Tom F. Novacheck, *The biomechanics of running*, Gait & Posture 7 (1998)
 - **Facial Action Coding System**: Paul Ekman and Wallace V. Friesen, *Facial Action Coding System* (1978)
 - **Dynamic similarity and the Froude number**: R. McNeill Alexander, work on gait and body size, summarized in *Principles of Animal Locomotion* (Princeton University Press, 2003)
+
+## Further reading and credit boundaries
+
+The three sections on acting and weight, camera work and delivery are original extensions. The prompts and review checks are editorial examples. The two posts above are credited for the initial locomotion workflow. No checker, source code or data tables are bundled. The [MIT license](https://github.com/robertparkergames/game-animation/blob/main/LICENSE) credits Robert Parker Games (2026) and applies to that upstream project. Read its [documented limits](https://github.com/robertparkergames/game-animation#limits) before interpreting results.
+
+- For pose construction, timing, squash and stretch, exaggeration and appeal, see Thomas and Johnston and Williams above.
+- For continuity, see [Learn About Film on the 180-degree rule](https://learnaboutfilm.com/film-language/sequence/180-degree-rule/) and Steven D. Katz, *Film Directing Shot by Shot* (1991).
+- For speech gestures, see William Hardcastle and Nigel Hewlett, eds., *Coarticulation: Theory, Data and Techniques* (1999).
+- For interchange, see the Khronos Group [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html) on coordinate systems, units, animation samplers and interpolation. Check the target format before assuming those conventions.
+- For runtime blending and rig transfer, see Epic Games’ [Animation Blueprints](https://dev.epicgames.com/documentation/en-us/unreal-engine/animation-blueprints-in-unreal-engine) and [IK Rig retargeting](https://dev.epicgames.com/documentation/en-us/unreal-engine/ik-rig-animation-retargeting-in-unreal-engine).
 
 ## Sibling skill packs
 

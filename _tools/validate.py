@@ -17,6 +17,9 @@ MODULES = [
     "secondary-motion-dynamics-and-facial.md",
     "mocap-retargeting-and-clip-pipelines.md",
     "qa-artifacts-and-automated-clip-checks.md",
+    "acting-and-weight.md",
+    "shots-and-camera.md",
+    "motion-and-delivery.md",
 ]
 
 REQUIRED_FIELDS = [
@@ -153,6 +156,18 @@ if f"{total_terms} terms" not in readme_text:
 sources_text = read_text(os.path.join(REF_DIR, "sources.md"))
 if f"{total_terms} terms" not in sources_text:
     fail(f"sources.md does not state '{total_terms} terms'")
+
+for mod, count in per_module_counts.items():
+    if f"](references/{mod})" not in skill_text:
+        fail(f"Missing skill route for {mod}")
+    if f"]({mod}) ({count} terms)" not in sources_text:
+        fail(f"Missing or inaccurate inventory for {mod}")
+for doc in (readme_text, sources_text):
+    if f"{total_terms} terms across {len(MODULES)} " not in doc:
+        fail("Incorrect module count")
+for path in os.listdir(REF_DIR):
+    if path.endswith(".md") and path != "sources.md" and path not in MODULES:
+        fail(f"Unregistered reference: {path}")
 
 print(f"Modules checked: {len(MODULES)}")
 for m, c in per_module_counts.items():

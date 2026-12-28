@@ -1,6 +1,6 @@
 # IK, FK and Ground Contact
 
-How limb chains are posed and how feet and hands stay in contact with the world. A key locomotion rule belongs here: plant the foot with IK while it is on the ground, then recover the leg from the hip with FK while it swings.
+How limb chains are posed and how feet and hands stay in contact with the world. One locomotion workflow is to plant the foot with IK while it is on the ground, then recover the leg from the hip with FK while it swings.
 
 ### Forward Kinematics
 
@@ -67,12 +67,12 @@ Changing a limb between IK and FK control, and matching one mode's pose to the o
 
 ### Foot Locking and Foot Planting
 
-Holding a foot fixed in world space while it is in contact with the ground, usually with IK, so it does not slide as the body moves over it.
+Keeping the loaded contact point fixed relative to its support, usually with IK, so it does not slide as the body moves over it.
 
-- **Say this to an AI:** "Lock each planted foot in world space with IK during its stance, and release the lock at toe-off."
+- **Say this to an AI:** "Track the active heel or toe in the support’s space and move the pivot as the foot rolls."
 - **Apply:** Use to prevent sliding feet in locomotion, including in-place clips where the ground effectively moves under the character.
-- **Check:** Planted foot markers stay within a small distance of their contact point for the whole contact window.
-- **Distinguish:** Foot Locking holds the foot still; [Foot Sliding](qa-artifacts-and-automated-clip-checks.md#foot-sliding) is the artifact that appears when it fails.
+- **Check:** Apply intended travel to in-place clips first. Measure each marker only during its own planted interval and exclude deliberate slides.
+- **Distinguish:** Foot Locking stabilizes contact; [Foot Sliding](qa-artifacts-and-automated-clip-checks.md#foot-sliding) is the artifact that appears when it fails.
 
 ### Foot Roll
 

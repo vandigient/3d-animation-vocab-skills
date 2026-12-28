@@ -1,19 +1,26 @@
 ---
 name: 3d-animation-vocab
-description: Use to explain 3D animation terms or turn vague animation feedback ("the feet slide", "it looks robotic", "the hands are broken", "the loop hitches") into precise diagnoses, authoring instructions, and acceptance checks. Covers rigging and skinning, locomotion biomechanics, IK/FK and ground contact, keyframing and animation principles, runtime blending and root motion, secondary motion and facial animation, mocap and retargeting, and automated clip checks.
+description: Use to explain 3D animation terms or turn vague animation feedback ("the feet slide", "it looks robotic", "the hands are broken", "the loop hitches") into precise diagnoses, authoring instructions, and acceptance checks. Covers rigging and skinning, locomotion biomechanics, IK/FK and ground contact, keyframing and animation principles, runtime blending and root motion, secondary motion and facial animation, mocap and retargeting, automated clip checks, character acting, props, camera moves, shot continuity and export timing.
 ---
 
 # 3D Animation Vocabulary
 
 Use the user's symptom, authoring request, or review note to pick the right terms. For a **definition or comparison**, open the matching reference, find the term heading, and explain the practical difference in plain language. Stop once the question is answered.
 
-For **vague feedback or AI-generated animation**, translate the prompt into one to three concrete terms before editing or regenerating anything. When authoring locomotion, work in this order: research the movement, write a gait sheet, set joint limits, plant and recover the legs, set pelvis, torso, and head, offset the arms, then run the checks.
+For **vague feedback or AI-generated animation**, translate the prompt into one to three concrete terms before editing or regenerating anything. For a human walk or run, research the movement, write a gait sheet, set joint limits, plant and recover the legs, set pelvis, torso, and head, offset the arms, then run the checks.
 
 | Vague prompt or symptom | First move |
 | --- | --- |
+| "The jump feels floaty" | Trace the [Ballistic Arc](references/motion-and-delivery.md#ballistic-arc) in a fixed side view. If flight is convincing, inspect [Weight Transfer](references/acting-and-weight.md#weight-transfer) on landing. |
+| "The dialogue looks dubbed" | Compare audio and [Lip-Sync and Visemes](references/secondary-motion-dynamics-and-facial.md#lip-sync-and-visemes) at two closures. Check [Coarticulation](references/acting-and-weight.md#coarticulation) when timing matches but shapes feel mechanical. |
+| "She looks through him after the cut" | Check [Eyeline Match](references/shots-and-camera.md#eyeline-match) and [Screen Direction](references/shots-and-camera.md#screen-direction-and-the-180-degree-rule) before moving eye controls. |
+| "Push in without changing perspective" | Compare [Dolly and Zoom](references/shots-and-camera.md#dolly-and-zoom) at matched framing. Keep the viewpoint fixed for a zoom. |
+| "The lid swings away from the box" | Inspect [Pivot and Transform Space](references/motion-and-delivery.md#pivot-and-transform-space) with the parent rotated. |
+| "It plays faster after export" | Compare cue times in seconds using [Frame Rate and Resampling](references/motion-and-delivery.md#frame-rate-and-resampling). If only travel distance changes, inspect [Axis and Unit Conversion](references/motion-and-delivery.md#axis-and-unit-conversion). |
+| "The cape explodes on frame one" | Inspect collider overlap and [Simulation Cache and Preroll](references/motion-and-delivery.md#simulation-cache-and-preroll). |
 | "The feet slide" or "it looks like it's skating" | Check [Foot Sliding](references/qa-artifacts-and-automated-clip-checks.md#foot-sliding), confirm [Foot Locking and Foot Planting](references/ik-fk-and-ground-contact.md#foot-locking-and-foot-planting), and compare the clip with [Root Motion vs In-Place Animation](references/runtime-blending-state-machines-and-root-motion.md#root-motion-vs-in-place-animation) and the game's movement speed. |
-| "It looks robotic" or "like a puppet" | Check [Robotic Uniformity](references/qa-artifacts-and-automated-clip-checks.md#robotic-uniformity), recover the swing leg with [Hip-Driven FK Recovery](references/ik-fk-and-ground-contact.md#hip-driven-fk-recovery), and add a [Timing Offset](references/keyframing-curves-and-principles.md#timing-offset) down the arms. |
-| "The AI animation has broken hands" | Set [Anatomical Joint Limits](references/rigging-skeletons-and-skinning.md#anatomical-joint-limits) for wrist deviation and elbow flexion, start from [Locomotion Biomechanics](references/biomechanics-and-locomotion.md#locomotion-biomechanics), and review [AI-Generated Motion](references/mocap-retargeting-and-clip-pipelines.md#ai-generated-motion) with an [Automated Clip Checker](references/qa-artifacts-and-automated-clip-checks.md#automated-clip-checker). |
+| "It looks robotic" | Locate the stiff passage. For a frozen reaction inspect [Moving Hold](references/acting-and-weight.md#moving-hold). For synchronized limbs inspect [Timing Offset](references/keyframing-curves-and-principles.md#timing-offset). For uniform speed inspect [Timing and Spacing](references/keyframing-curves-and-principles.md#timing-and-spacing). |
+| "The hands are broken" | Compare bones and mesh at the first bad frame. For distorted skin check [Skinning Weights](references/rigging-skeletons-and-skinning.md#skinning-weights), for impossible bends check [Anatomical Joint Limits](references/rigging-skeletons-and-skinning.md#anatomical-joint-limits), and for a slipping grip check [Hand-Contact IK](references/ik-fk-and-ground-contact.md#hand-contact-ik). |
 | "The loop hitches" | Inspect the [Loop Seam](references/qa-artifacts-and-automated-clip-checks.md#loop-seam), fix it with [Cyclic Looping and Pose Matching](references/mocap-retargeting-and-clip-pipelines.md#cyclic-looping-and-pose-matching), and check for [Root Drift](references/qa-artifacts-and-automated-clip-checks.md#root-drift). |
 | "The joints pop" or "the knee snaps straight" | Look for [Joint Snapping](references/qa-artifacts-and-automated-clip-checks.md#joint-snapping), [Joint Hyperextension](references/qa-artifacts-and-automated-clip-checks.md#joint-hyperextension), and [IK/FK Switching and Snapping](references/ik-fk-and-ground-contact.md#ikfk-switching-and-snapping) handovers. |
 | "The upper body is stiff" | Add [Pelvis-Torso Counter-Rotation](references/biomechanics-and-locomotion.md#pelvis-torso-counter-rotation), [Head Stabilization](references/biomechanics-and-locomotion.md#head-stabilization), and [Pelvis Bob, Sway and List](references/biomechanics-and-locomotion.md#pelvis-bob-sway-and-list). |
@@ -34,8 +41,15 @@ For **vague feedback or AI-generated animation**, translate the prompt into one 
 | Secondary motion, bone chain dynamics, cloth and hair simulation, springs and jiggle, ragdoll, active ragdoll, blendshapes, FACS, lip-sync, visemes, saccades, blinks | [Secondary motion, dynamics and facial animation](references/secondary-motion-dynamics-and-facial.md) |
 | Optical, inertial, and markerless mocap, AI-generated motion, cleanup and filtering, retargeting, proportion scaling, baking, compression, looping | [Mocap, retargeting and clip pipelines](references/mocap-retargeting-and-clip-pipelines.md) |
 | Foot sliding, floating, ground penetration, joint snapping, hyperextension, gimbal flips, loop seams, root drift, interpenetration, candy-wrapper twist, contact phase drift, robotic uniformity, automated clip checkers | [QA, artifacts and automated clip checks](references/qa-artifacts-and-automated-clip-checks.md) |
+| Acting Beat, Line of Action, Contrapposto, Center of Mass and Base of Support, Weight Transfer, Moving Hold, Secondary Action, Coarticulation | [Acting, posing and weight](references/acting-and-weight.md) |
+| Previsualization and Layout, Eyeline Match, Screen Direction and the 180-Degree Rule, Dolly and Zoom, Pan, Tilt and Tracking, Parallax, Match on Action, Shutter Angle and Motion Blur | [Shot layout and camera motion](references/shots-and-camera.md) |
+| Squash and Stretch, Exaggeration and Appeal, Straight Ahead and Pose to Pose, Pivot and Transform Space, Path Animation and Banking, Ballistic Arc, Frame Rate and Resampling, Axis and Unit Conversion, Simulation Cache and Preroll, Playblast and Review Pass | [Motion design and delivery](references/motion-and-delivery.md) |
 
 ## Use the entry
+
+For feedback, start with the visible symptom in the user’s words. Name the likely cause as a hypothesis, give one test that separates it from another cause, then propose the smallest change and a pass condition. If evidence is missing, ask only for what changes the decision.
+
+> “The boot moves with the ferry. That can be correct. Track the heel relative to the deck during heel contact. If it drifts there, inspect the IK target’s parent. The heel should stay on the same deck mark until it lifts.”
 
 - **Explain:** Give the definition and the nearest useful distinction. A request to define a term does not authorize editing rigs, clips, or animation graphs.
 - **Diagnose:** Adapt **Say this to an AI** to inspect the concrete clip, rig, or blend. Use **Check** to confirm evidence on the final evaluated pose; report what could not be verified.
@@ -50,10 +64,11 @@ For **vague feedback or AI-generated animation**, translate the prompt into one 
 
 ## Baseline checks
 
-Before declaring an animation finished:
+Choose checks that apply to the requested motion. Report which checks ran and what remains unverified.
 
-1. **Contacts hold:** Planted feet stay still on the ground through their contact windows, with no sliding, floating, or sinking, and the stride matches the speed the character actually moves.
+1. **Contacts hold:** Active contact points stay fixed relative to the supporting surface through their contact windows, with no sliding, floating, or sinking, and the stride matches the speed the character actually moves.
 2. **Joints and loops are clean:** No joint snaps, flips, or exceeds its anatomical limits, and looping clips repeat without a pop, pause, or speed change at the seam.
-3. **Checked and watched:** The final evaluated pose, after IK, constraints, retargeting, and compression, passes an [Automated Clip Checker](references/qa-artifacts-and-automated-clip-checks.md#automated-clip-checker) where one is available, and the clip has been watched in context at real and slow speed from more than one angle.
+3. **Shots and delivery:** Review framing, performance beats, contact and cue times in the intended camera and destination at playback speed. Compare with the source after export.
+4. **Checked and watched:** The final evaluated pose, after IK, constraints, retargeting, and compression, passes an [Automated Clip Checker](references/qa-artifacts-and-automated-clip-checks.md#automated-clip-checker) where one is available, and the clip has been watched in context at real and slow speed from more than one angle.
 
 For attribution and references, see [sources and scope](references/sources.md).

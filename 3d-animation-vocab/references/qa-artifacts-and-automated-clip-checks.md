@@ -8,8 +8,8 @@ A planted foot moving along the ground during contact, also called skating, ofte
 
 - **Say this to an AI:** "Check for foot sliding by measuring planted foot markers during their contact windows, and fix the cause rather than hiding it."
 - **Apply:** Use whenever locomotion looks like it glides or skates.
-- **Check:** Planted markers stay within a small tolerance of their contact point, scaled to the character's height.
-- **Distinguish:** Foot Sliding is horizontal drift during contact; [Floating Contact](qa-artifacts-and-automated-clip-checks.md#floating-contact) is a foot hovering above the ground.
+- **Check:** Reconstruct intended travel for in-place clips. Measure tangential drift in support coordinates for each loaded marker against a project tolerance, excluding intentional slides and released heels.
+- **Distinguish:** Foot Sliding is tangential drift during contact; [Floating Contact](qa-artifacts-and-automated-clip-checks.md#floating-contact) is a foot hovering above the ground.
 
 ### Floating Contact
 
