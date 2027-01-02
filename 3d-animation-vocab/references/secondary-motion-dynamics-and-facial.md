@@ -19,6 +19,7 @@ Animating chains of bones, such as hair, tails, capes, or straps, with spring-li
 - **Apply:** Use when secondary parts should react automatically to movement.
 - **Check:** The chain follows with a natural delay, settles without endless oscillation, and respects angle limits.
 - **Distinguish:** Bone Chain Dynamics move bones; [Cloth and Hair Simulation](secondary-motion-dynamics-and-facial.md#cloth-and-hair-simulation) can deform a mesh directly.
+- **Reference:** To replace live simulation with recorded motion, see [Baking Physics Bones](rigging-skeletons-and-skinning.md#baking-physics-bones).
 
 ### Cloth and Hair Simulation
 

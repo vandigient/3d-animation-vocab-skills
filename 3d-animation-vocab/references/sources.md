@@ -2,9 +2,9 @@
 
 ## Scope and boundary
 
-This pack provides shared 3D animation vocabulary for steering AI coding agents that author, diagnose, retarget, blend, or review character, object and camera animation, whether hand-keyed, motion-captured, procedural, or AI-generated. It covers 121 terms across 11 modules:
+This pack provides shared 3D animation vocabulary for steering AI coding agents that author, diagnose, retarget, blend, or review character, object and camera animation, whether hand-keyed, motion-captured, procedural, or AI-generated. It covers 123 terms across 11 modules:
 
-1. [Rigging, skeletons and skinning](rigging-skeletons-and-skinning.md) (13 terms)
+1. [Rigging, skeletons and skinning](rigging-skeletons-and-skinning.md) (15 terms)
 2. [Biomechanics and locomotion](biomechanics-and-locomotion.md) (13 terms)
 3. [IK, FK and ground contact](ik-fk-and-ground-contact.md) (12 terms)
 4. [Keyframing, curves and principles](keyframing-curves-and-principles.md) (12 terms)
@@ -24,6 +24,7 @@ The entries are original summaries written for agent steering. Reference gait nu
 
 - **Max (@maxt3chno)**: post on avoiding common mistakes in AI 3D animation, with seven setup tips covering locomotion biomechanics research, gait parameters (cadence, stride length, torso lean), anatomical joint limits, IK foot planting with hip-driven FK leg recovery, pelvis-torso counter-rotation and head stabilization, timing offsets between shoulders, elbows, and wrists, and automated checks for foot sliding, joint snapping, and loop continuity: [https://x.com/maxt3chno/status/2137178032917930148](https://x.com/maxt3chno/status/2137178032917930148)
 - **Robert Parker (robertparkergames, @robertparkerai)**: [robertparkergames/game-animation](https://github.com/robertparkergames/game-animation), an MIT-licensed game animation skill for coding agents with biomechanics data, an IK/FK workflow, and an automated clip checker. Robert Parker introduced the skill in a reply under Max's post: [https://x.com/robertparkerai/status/2137295968454545600](https://x.com/robertparkerai/status/2137295968454545600)
+- **Leo Lee (@leolee_log)**, ["3D Optimization Notes"](https://x.com/leolee_log/status/2138876623994716462): inspired [Bone Budget](rigging-skeletons-and-skinning.md#bone-budget) and [Baking Physics Bones](rigging-skeletons-and-skinning.md#baking-physics-bones). Both entries are original wording. His images are linked through the original post and are not included in this repository. Not affiliated with or endorsed by the author. Example bone counts are rules of thumb; set budgets from the target hardware.
 
 This repository is not affiliated with or endorsed by either author.
 

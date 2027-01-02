@@ -37,6 +37,7 @@ The per-vertex influence values that decide how much each bone moves that vertex
 - **Apply:** Use when a joint bends correctly but the mesh pinches, bulges, or drags vertices from another body part.
 - **Check:** Weights are normalized, no vertex is influenced by an unintended bone, and extreme poses deform without tearing or collapse.
 - **Distinguish:** Skinning Weights decide which bones move a vertex; [Linear Blend Skinning](rigging-skeletons-and-skinning.md#linear-blend-skinning) and [Dual Quaternion Skinning](rigging-skeletons-and-skinning.md#dual-quaternion-skinning) decide how those influences are combined.
+- **Reference:** For simplifying skeletons and reducing skinning cost, see [Bone Budget](rigging-skeletons-and-skinning.md#bone-budget).
 
 ### Linear Blend Skinning
 
@@ -118,3 +119,21 @@ The hard stops on how far each joint can rotate in anatomical terms such as flex
 - **Apply:** Use before posing or generating motion, especially for AI-generated animation where wrists, elbows, and knees often bend past human ranges or backward.
 - **Check:** Signed joint angles, measured around each joint's own hinge axis rather than from raw Euler channels, stay inside anatomical limits, and knees and elbows bend only the natural way.
 - **Distinguish:** Anatomical Joint Limits are hard stops; the working range is a softer expectation for an activity, and [Joint Hyperextension](qa-artifacts-and-automated-clip-checks.md#joint-hyperextension) is the artifact when a limit is broken.
+
+### Bone Budget
+
+A limit on the number of bones in a character's exported skeleton, set separately for character classes such as heroes, regular NPCs, and background crowds. More bones increase animation and bone-matrix updates; GPU skinning cost also depends on vertex count, the number of bone influences per vertex, and the number of visible characters.
+
+- **Say this to an AI:** "Count the exported and deforming bones for each character class, move the finger weights of background extras onto their hands, and measure animation and GPU skinning cost with the expected crowd size."
+- **Apply:** Use when crowds slow the game down or when every character uses the hero's full rig. As an example starting point, a hero might use about 75 bones and a regular NPC about 40. These are rules of thumb; derive actual budgets from the target hardware, character count, and camera distance. Move the weights of removed bones to retained parents and remove their animation tracks.
+- **Check:** Compare bone counts, influences per vertex, and animation and skinning time before and after. Check that the simplified hands still read correctly at normal camera distance and that attachments, retargeting, and shared clips still work.
+- **Distinguish:** The Bone Budget limits a character's skeleton; [Skinning Weights](rigging-skeletons-and-skinning.md#skinning-weights) decide how existing bones deform each vertex. See [Skinning / blend shapes](https://github.com/vandigient/game-vocab-skills/blob/main/game-vocab/references/geometry-detail.md#skinning--blend-shapes) in game-vocab-skills.
+
+### Baking Physics Bones
+
+Recording the motion of simulated bones, such as hair, tails, coats, or straps, as keyframes in an animation clip, so the clip can play back without running that simulation.
+
+- **Say this to an AI:** "Bake the tail and coat bone simulation into this looping walk clip for background characters, disable those runtime solvers for that distance, and compare the loop and the animation cost."
+- **Apply:** Use for repeated clips, crowds, or distant characters when simulated bones cannot react to every situation. Keep live simulation for heroes or gameplay moments that need the bones to respond to new collisions or movement.
+- **Check:** The baked clip matches the source simulation, loops without a jump, and blends into neighboring clips without popping. Measure the saved simulation time against the increase in clip size.
+- **Distinguish:** Baking Physics Bones replaces runtime [Bone Chain Dynamics](secondary-motion-dynamics-and-facial.md#bone-chain-dynamics) with recorded bone motion; [Baking Constraints and Keyframes](mocap-retargeting-and-clip-pipelines.md#baking-constraints-and-keyframes) is the general conversion, and [Simulation Cache and Preroll](motion-and-delivery.md#simulation-cache-and-preroll) can also store mesh or particle simulations. The baked bones still deform the mesh through [Skinning / blend shapes](https://github.com/vandigient/game-vocab-skills/blob/main/game-vocab/references/geometry-detail.md#skinning--blend-shapes) in game-vocab-skills.

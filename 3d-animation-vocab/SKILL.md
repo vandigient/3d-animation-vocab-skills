@@ -29,11 +29,13 @@ For **vague feedback or AI-generated animation**, translate the prompt into one 
 | "The mocap looks wrong on our character" | Review [Skeletal Retargeting](references/mocap-retargeting-and-clip-pipelines.md#skeletal-retargeting), [Proportion Scaling and IK Retargeting](references/mocap-retargeting-and-clip-pipelines.md#proportion-scaling-and-ik-retargeting), and [Motion Cleanup and Filtering](references/mocap-retargeting-and-clip-pipelines.md#motion-cleanup-and-filtering). |
 | "The wrist pinches when it twists" | Inspect [Skinning Weights](references/rigging-skeletons-and-skinning.md#skinning-weights), [Candy-Wrapper Twist](references/qa-artifacts-and-automated-clip-checks.md#candy-wrapper-twist), and [Twist Bones](references/rigging-skeletons-and-skinning.md#twist-bones). |
 
+| "The crowd slows the game down" | Check [Bone Budget](references/rigging-skeletons-and-skinning.md#bone-budget) and [Baking Physics Bones](references/rigging-skeletons-and-skinning.md#baking-physics-bones) after profiling the scene. |
+
 ## Find the relevant terms
 
 | Stage or question | Read |
 | --- | --- |
-| Joint hierarchy, bind pose, T-pose and A-pose, skinning weights, linear blend and dual quaternion skinning, corrective blendshapes, twist bones, constraints, space switching, Euler angles, gimbal lock, quaternions, anatomical joint limits | [Rigging, skeletons and skinning](references/rigging-skeletons-and-skinning.md) |
+| Joint hierarchy, bind pose, T-pose and A-pose, skinning weights, linear blend and dual quaternion skinning, corrective blendshapes, twist bones, constraints, space switching, Euler angles, gimbal lock, quaternions, anatomical joint limits, bone budgets, baked physics bones | [Rigging, skeletons and skinning](references/rigging-skeletons-and-skinning.md) |
 | Locomotion biomechanics, gait cycle, stance and swing, flight phase, stride length, cadence, duty factor, gait sheet, pelvis bob and sway, counter-rotation, head stabilization, heel strike and toe-off, body scaling | [Biomechanics and locomotion](references/biomechanics-and-locomotion.md) |
 | FK, IK, two-bone IK, FABRIK, CCD, full-body IK, pole vectors, IK/FK switching, foot locking, foot roll, hip-driven FK recovery, terrain adaptation, hand-contact IK | [IK, FK and ground contact](references/ik-fk-and-ground-contact.md) |
 | Blocking, stepped keys, breakdowns, passing pose, anticipation, overshoot, easing, tangents, arcs, timing and spacing, staging, overlapping action, follow-through, timing offsets, smears | [Keyframing, curves and principles](references/keyframing-curves-and-principles.md) |
